@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RITA | Pâtisserie d'Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush: #FFA5A5;
+            --cream: #FFFFC2;
+            --powder: #C8E7ED;
+            --mint: #BCFFFF;
+            --text: #4A4A4A;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--blush);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--mint) 0%, var(--cream) 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: 1px solid var(--text);
+            background: transparent;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s ease;
+        }
+
+        .btn:hover {
+            background: var(--text);
+            color: var(--white);
+        }
+
+        /* --- Intro Section --- */
+        .intro {
+            padding: 120px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* --- Featured Section --- */
+        .featured {
+            padding: 100px 50px;
+            background-color: #fafafa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .card:nth-child(1) { border-bottom: 4px solid var(--blush); }
+        .card:nth-child(2) { border-bottom: 4px solid var(--powder); }
+        .card:nth-child(3) { border-bottom: 4px solid var(--cream); }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 50px 40px;
+            background: var(--white);
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .hero h1 { font-size: 4rem; }
+            .featured { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">RITA</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>RITA</h1>
+        <p>The art of the delicate crumb.</p>
+        <a href="menu.html" class="btn">Explore the Collection</a>
+    </section>
+
+    <section class="intro">
+        <h2>A Symphony of Flour & Sugar</h2>
+        <p>
+            RITA is a modern pâtisserie dedicated to the refinement of traditional French techniques. 
+            Every creation is a balance of textures, crafted daily with seasonal ingredients and an 
+            unwavering devotion to the ephemeral beauty of dessert.
+        </p>
+    </section>
+
+    <section class="featured">
+        <div class="section-title">
+            <h2>Signature Creations</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Rose Tart</h3>
+                <p>Infused with Damask rose water, featuring a crisp almond pastry shell and fresh raspberry coulis.</p>
+            </div>
+            <div class="card">
+                <h3>Pistachio Éclair</h3>
+                <p>Silky Sicilian pistachio cream encased in a light choux pastry, finished with a white chocolate glaze.</p>
+            </div>
+            <div class="card">
+                <h3>Vanilla Mille-Feuille</h3>
+                <p>Hand-laminated puff pastry layered with Tahitian vanilla bean diplomat cream and salted caramel.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 RITA PÂTISSERIE. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+</body>
+</html>
